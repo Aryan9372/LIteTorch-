@@ -1,0 +1,6 @@
+# 1. Compile all .cpp files into individual object (.o) files first:
+g++ -O3 -c src/DataHolder.cpp -o object_files/DataHolder.o -I.\OpenBLAS\include                          
+g++ -O3 -c src/Node.cpp -o object_files/Node.o -I.\OpenBLAS\include                 
+g++ -O3 -c src/Ops.cpp -o object_files/Ops.o -I.\OpenBLAS\include
+g++ -O3 -c src/Optim.cpp -o object_files/Optim.o -I.\OpenBLAS\include
+g++ -O3 -c src/Tensor.cpp -o object_files/Tensor.o -I.\OpenBLAS\include

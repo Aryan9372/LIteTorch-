@@ -1,0 +1,4 @@
+g++ -o tests/xor_test/xor_test.exe tests/xor_test/xor_test.cpp src/DataHolder.cpp src/Node.cpp src/Ops.cpp src/Optim.cpp src/Tensor.cpp -I.\OpenBLAS\include -L.\OpenBLAS\lib -lopenblas 
+
+
+$env:PATH += ';.\OpenBLAS\bin'; .\tests\xor_test\xor_test.exe  

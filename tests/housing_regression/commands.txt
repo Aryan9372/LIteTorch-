@@ -1,0 +1,14 @@
+1) deepNL commands:
+
+g++ -o ./tests/housing_regression/test_housing_deepNL.exe ./tests/housing_regression/test_housing_deepNL.cpp ./object_files/DataHolder.o ./object_files/Node.o ./object_files/Ops.o ./object_files/Optim.o ./object_files/Tensor.o -I./inc -I./OpenBLAS/include -L./OpenBLAS/lib -lopenblas
+$env:PATH += ';.\OpenBLAS\bin'; .\tests\housing_regression\test_housing_deepNL.exe   
+
+2) shallow NL commands:
+
+g++ -o ./tests/housing_regression/test_housing_nonlinear.exe ./tests/housing_regression/test_housing_nonlinear.cpp ./object_files/DataHolder.o ./object_files/Node.o ./object_files/Ops.o ./object_files/Optim.o ./object_files/Tensor.o -I./inc -I./OpenBLAS/include -L./OpenBLAS/lib -lopenblas
+$env:PATH += ';.\OpenBLAS\bin'; .\tests\housing_regression\test_housing_nonlinear.exe   
+
+3) Linear Regression:
+
+g++ -o ./tests/housing_regression/test_housing_linear.exe ./tests/housing_regression/test_housing_linear.cpp ./object_files/DataHolder.o ./object_files/Node.o ./object_files/Ops.o ./object_files/Optim.o ./object_files/Tensor.o -I./inc -I./OpenBLAS/include -L./OpenBLAS/lib -lopenblas
+$env:PATH += ';.\OpenBLAS\bin'; .\tests\housing_regression\test_housing_linear.exe   

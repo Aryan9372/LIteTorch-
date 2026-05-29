@@ -1,0 +1,3 @@
+g++ -o ./tests/mnist/mnist_fashion.exe ./tests/mnist/mnist_fashion.cpp ./object_files/DataHolder.o ./object_files/Node.o ./object_files/Ops.o ./object_files/Optim.o ./object_files/Tensor.o -I.\OpenBLAS\include -L.\OpenBLAS\lib -lopenblas 
+
+$env:PATH += ';.\OpenBLAS\bin'; .\tests\mnist\mnist_fashion.exe    

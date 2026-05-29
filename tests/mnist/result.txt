@@ -1,0 +1,94 @@
+=======================================================================
+AUTOGRAD ENGINE RUNTIME CONFIGURATION: SOFTMAX + CCE DNN
+=======================================================================
+Network Structure   : Input(784) -> H1(256) -> H2(128)
+                      -> H3(64) -> H4(32) -> Softmax(10)
+Bias Strategy       : Fully Explicit Broadcast Bias Architecture
+Weight Matrices     : W1{784,256}, W2{256,128}, W3{128,64}
+                      W4{64,32}, W5{32,10}
+Bias Tensors        : b1{1,256}, b2{1,128}, b3{1,64}
+                      b4{1,32}, b5{1,10}
+Activation Rules    : Hidden Layers use ReLU
+Final Activation    : Stable Row-Wise Softmax
+Objective Function  : Categorical Cross Entropy
+Initialization Rules: W1-W4 -> He Initialization
+                      W5 -> Xavier Initialization
+                      Biases -> Zero Initialization
+Optimization Policy : AdamW Optimizer
+  - Learning Rate        : 0.00075f
+  - Beta1                : 0.9000f
+  - Beta2                : 0.9990f
+  - Epsilon              : 1e-8f
+  - Weight Decay         : 0.0001f
+Execution Properties:
+  - Epoch Count          : 25
+  - Mini Batch Size      : 128
+  - Training Samples     : 60000
+  - Testing Samples      : 10000
+  - Input Features       : 784
+=======================================================================
+
+[Step 1] Loading CSV datasets...
+[Step 2] Extracting features and one-hot targets...
+[Step 3] Initializing optimizers and trainable parameters...
+[Step 4] Constructing training computation graph...
+[Step 5] Constructing evaluation graph...
+[Step 6] Beginning training execution...
+
+ Epoch          Train Loss        Test Acc %      Time (ms)
+-----------------------------------------------------------------------
+     1              0.3117             95.71         5271 ms
+     2              0.1087             96.70         7019 ms
+     3              0.0737             97.27         4813 ms
+     4              0.0528             97.41         6670 ms
+     5              0.0385             97.34         6931 ms
+     6              0.0318             97.32         4478 ms
+     7              0.0270             97.80         6285 ms
+     8              0.0210             97.84         6002 ms
+     9              0.0172             98.08         7363 ms
+    10              0.0184             97.84         6634 ms
+    11              0.0151             97.95         6352 ms
+    12              0.0112             97.75         3930 ms
+    13              0.0148             97.92         4296 ms
+    14              0.0114             97.90         4376 ms
+    15              0.0134             97.90         6811 ms
+    16              0.0080             97.87         6370 ms
+    17              0.0120             97.90         5520 ms
+    18              0.0104             98.01         6533 ms
+    19              0.0082             97.96         6454 ms
+    20              0.0092             97.91         4770 ms
+    21              0.0060             98.11         6578 ms
+    22              0.0093             98.11         6487 ms
+    23              0.0080             97.73         5895 ms
+    24              0.0073             97.93         6968 ms
+    25              0.0056             98.12         7365 ms
+-----------------------------------------------------------------------
+Model training execution completed successfully!
+
+==============================================================
+ID              True    Pred    Confidence
+==============================================================
+[0]             7       7       100.00%
+[1]             2       2       100.00%
+[2]             1       1       100.00%
+[3]             0       0       100.00%
+[4]             4       4       100.00%
+[5]             1       1       100.00%
+[6]             4       4       99.89%
+[7]             9       9       100.00%
+[8]             5       6       88.56%
+[9]             9       9       100.00%
+[10]            0       0       100.00%
+[11]            6       6       100.00%
+[12]            9       9       100.00%
+[13]            0       0       100.00%
+[14]            1       1       100.00%
+[15]            5       5       100.00%
+[16]            9       9       100.00%
+[17]            7       7       100.00%
+[18]            3       3       99.79%
+[19]            4       4       100.00%
+==============================================================
+
+[TIMING DIAGNOSTIC] Complete Runtime: 157844 ms
+=======================================================================
